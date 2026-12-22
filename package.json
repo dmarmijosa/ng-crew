@@ -1,7 +1,7 @@
 {
   "name": "@dmarmijosa/ng-crew",
   "version": "0.1.0",
-  "description": "Agentes de Claude Code para Angular: detectan la arquitectura de tu proyecto y diseñan, implementan, prueban y revisan cada feature siguiendo su patrón. Usa el MCP oficial de Angular.",
+  "description": "Claude Code agents for Angular: they learn your project's architecture, then design, build, test and review each feature following it. Uses the official Angular MCP server.",
   "keywords": [
     "angular",
     "claude-code",

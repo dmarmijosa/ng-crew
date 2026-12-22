@@ -1,36 +1,49 @@
-Pedirle código a una IA es fácil. Que respete la arquitectura de tu proyecto, no tanto.
+🇪🇸 Pedirle código a una IA es fácil. Que respete la arquitectura de tu proyecto, no tanto.
 
-He creado ng-crew: un orquestador de agentes de Claude Code para Angular, conectado al MCP oficial de Angular.
+He creado ng-crew: agentes de Claude Code para Angular, conectados al MCP oficial de Angular.
 
-Lo añades a tu proyecto y ejecutas /ng init. Detecta cómo está construido, qué capas tiene y qué patrones sigue, y lo deja documentado. Si el proyecto es nuevo, propone una arquitectura.
+Detectan cómo está construido tu proyecto y lo documentan. Después solo describes la feature:
 
-Después solo describes la feature:
+/ng añade un filtro por estado y exportación a CSV
 
-/ng añade una página de pedidos con filtro por estado
+Un arquitecto la diseña, un desarrollador la implementa, un tester la prueba y dos agentes la revisan: uno busca errores y otro, ataques.
 
-Y trabajan seis agentes:
-→ Arquitecto: la diseña siguiendo el patrón del proyecto
-→ Desarrollador: la implementa
-→ Tester: comprueba los criterios de aceptación
-→ Revisor: busca errores y desviaciones
-→ Seguridad: audita XSS, sesión, CSRF, SSR, secretos y dependencias
-→ Mantenimiento: actualiza versiones, un paso por PR
-
-Lo que más me interesaba: que las reglas importantes no dependan solo del prompt.
-• Un script comprueba que los imports respetan las capas, y sirve también en CI, sin IA.
-• Un hook bloquea el push a main, los despliegues y el acceso a .env.
+Y hay reglas que no dependen del prompt:
+• Un script comprueba las capas, también en CI y sin IA.
+• Un hook bloquea el push a main y los despliegues.
 • El PR no se crea sin tu visto bueno.
 
-Lo probé creando una app de pedidos desde cero. Pedí un filtro y una exportación a CSV con una sola frase. El arquitecto y el revisor dieron el diseño por bueno; el agente de seguridad encontró que un nombre de cliente podía colar una fórmula en el CSV. Por eso son agentes separados.
+En la prueba, el revisor aprobó esa exportación. El agente de seguridad vio que el nombre de un cliente podía colar una fórmula en el CSV. Por eso son agentes separados.
 
-Un detalle que descubrí por el camino: en un proyecto Angular 18 el MCP oficial no arranca, porque la CLI delega en la versión local. Arrancándolo desde fuera del proyecto con --root, funciona con todas sus herramientas y sin tocar dependencias.
-
-Para probarlo en tu proyecto Angular:
+Es una primera versión, de código abierto:
 npx @dmarmijosa/ng-crew
 
-Es una primera versión, con código abierto y licencia MIT:
+¿Qué regla de arquitectura se rompe más en tus proyectos?
+
+———
+
+🇬🇧 Asking AI for code is easy. Getting it to respect your project's architecture is harder.
+
+I built ng-crew: Claude Code agents for Angular, connected to the official Angular MCP server.
+
+They work out how your project is built and write it down. Then you just describe the feature:
+
+/ng add a status filter and CSV export
+
+An architect designs it, a developer builds it, a tester tests it, and two agents review it: one looks for bugs, the other for attacks.
+
+And some rules don't depend on the prompt:
+• A script checks the layers, in CI too, with no AI.
+• A hook blocks pushes to main and deployments.
+• No PR is created without your approval.
+
+In my test, the reviewer approved that export. The security agent saw that a customer's name could slip a formula into the CSV. That's why they are separate agents.
+
+It's an early, open source version:
+npx @dmarmijosa/ng-crew
+
+Which architecture rule gets broken most in your projects?
+
 https://github.com/dmarmijosa/ng-crew
 
-¿Qué regla de arquitectura se rompe más a menudo en tus proyectos?
-
-#Angular #ClaudeCode #MCP #ArquitecturaDeSoftware #IA
+#Angular #ClaudeCode #MCP #SoftwareArchitecture #AI
