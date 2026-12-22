@@ -1,0 +1,57 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.table-container:focus-visible,
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-block: 0.5rem;
+  text-align: start;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #d1d5db;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.amount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+select {
+  padding: 0.5rem;
+  font: inherit;
+}

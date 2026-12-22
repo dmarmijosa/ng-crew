@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PED-0007",
+    "customerName": "Cliente Ficticio Uno",
+    "createdAt": "2026-12-21T12:00:00Z",
+    "status": "pending",
+    "total": 48.5
+  },
+  {
+    "id": "PED-0006",
+    "customerName": "Cliente Ficticio Dos",
+    "createdAt": "2026-12-20T12:00:00Z",
+    "status": "processing",
+    "total": 1234.56
+  },
+  {
+    "id": "PED-0005",
+    "customerName": "Cliente Ficticio Tres",
+    "createdAt": "2026-12-18T12:00:00Z",
+    "status": "shipped",
+    "total": 89.9
+  },
+  {
+    "id": "PED-0004",
+    "customerName": "Cliente Ficticio Cuatro",
+    "createdAt": "2026-12-15T12:00:00Z",
+    "status": "delivered",
+    "total": 310
+  },
+  {
+    "id": "PED-0003",
+    "customerName": "Cliente Ficticio Cinco",
+    "createdAt": "2026-12-12T12:00:00Z",
+    "status": "cancelled",
+    "total": 27.95
+  },
+  {
+    "id": "PED-0002",
+    "customerName": "Cliente Ficticio Uno",
+    "createdAt": "2026-12-09T12:00:00Z",
+    "status": "delivered",
+    "total": 156.4
+  }
+]

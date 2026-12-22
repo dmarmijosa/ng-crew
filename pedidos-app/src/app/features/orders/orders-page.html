@@ -1,0 +1,64 @@
+<h1 #heading tabindex="-1">Pedidos</h1>
+
+@if (orders.isLoading()) {
+  <p role="status">Cargando pedidos…</p>
+} @else if (orders.error()) {
+  <div role="alert">
+    <p>No se han podido cargar los pedidos.</p>
+    <button type="button" (click)="retry(heading)">Reintentar</button>
+  </div>
+} @else if (orders.value().length === 0) {
+  <p>No hay pedidos.</p>
+} @else {
+  <div class="controls">
+    <label for="status-filter">Estado</label>
+    <select id="status-filter" [formField]="filters.status">
+      <option value="">Todos</option>
+      <!-- null conserva el orden del flujo; sin él, keyvalue ordena por clave. -->
+      @for (status of statusLabels | keyvalue: null; track status.key) {
+        <option [value]="status.key">{{ status.value }}</option>
+      }
+    </select>
+    <button type="button" [disabled]="visibleOrders().length === 0" (click)="exportCsv()">
+      Exportar CSV
+    </button>
+  </div>
+  <output for="status-filter">
+    @if (visibleOrders().length === 0) {
+      No hay pedidos con este estado.
+    } @else {
+      Pedidos mostrados: {{ visibleOrders().length }} de {{ orders.value().length }}
+    }
+  </output>
+  @if (visibleOrders().length > 0) {
+    <div class="table-container" role="region" aria-labelledby="orders-caption" tabindex="0">
+      <table>
+        <caption id="orders-caption">
+          Listado de pedidos
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Pedido</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="amount">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of visibleOrders(); track order.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/orders', order.id]">{{ order.id }}</a>
+              </td>
+              <td>{{ order.customerName }}</td>
+              <td>{{ order.createdAt | date: 'mediumDate' }}</td>
+              <td>{{ statusLabels[order.status] }}</td>
+              <td class="amount">{{ order.total | currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

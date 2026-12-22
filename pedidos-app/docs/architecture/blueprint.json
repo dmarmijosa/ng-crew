@@ -1,0 +1,15 @@
+{
+  "pattern": "feature-based",
+  "referenceFeature": "src/app/features/orders",
+  "layers": [
+    { "name": "app", "path": "src/app", "canImport": ["core", "features", "shared"] },
+    { "name": "core", "path": "src/app/core", "canImport": ["shared"] },
+    {
+      "name": "features",
+      "path": "src/app/features/*",
+      "isolated": true,
+      "canImport": ["core", "shared"]
+    },
+    { "name": "shared", "path": "src/app/shared", "canImport": [] }
+  ]
+}

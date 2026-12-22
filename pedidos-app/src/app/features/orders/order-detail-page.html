@@ -1,0 +1,24 @@
+<a routerLink="/orders">Volver a pedidos</a>
+<h1 #heading tabindex="-1">Pedido {{ id() }}</h1>
+
+@if (order.isLoading()) {
+  <p role="status">Cargando pedido…</p>
+} @else if (order.error()) {
+  <div role="alert">
+    <p>No se ha podido cargar el pedido.</p>
+    <button type="button" (click)="retry(heading)">Reintentar</button>
+  </div>
+} @else if (order.value(); as found) {
+  <dl>
+    <dt>Cliente</dt>
+    <dd>{{ found.customerName }}</dd>
+    <dt>Fecha</dt>
+    <dd>{{ found.createdAt | date: 'mediumDate' }}</dd>
+    <dt>Estado</dt>
+    <dd>{{ statusLabels[found.status] }}</dd>
+    <dt>Total</dt>
+    <dd>{{ found.total | currency }}</dd>
+  </dl>
+} @else {
+  <p>No existe ningún pedido con este identificador.</p>
+}

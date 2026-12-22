@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "angular-cli": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/.claude/ng-crew/angular-mcp.mjs"]
+    }
+  }
+}

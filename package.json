@@ -1,0 +1,50 @@
+{
+  "name": "@dmarmijosa/ng-crew",
+  "version": "0.1.0",
+  "description": "Agentes de Claude Code para Angular: detectan la arquitectura de tu proyecto y diseñan, implementan, prueban y revisan cada feature siguiendo su patrón. Usa el MCP oficial de Angular.",
+  "keywords": [
+    "angular",
+    "claude-code",
+    "claude",
+    "ai-agents",
+    "subagents",
+    "mcp",
+    "angular-mcp",
+    "architecture",
+    "code-review",
+    "security",
+    "developer-tools"
+  ],
+  "homepage": "https://github.com/dmarmijosa/ng-crew#readme",
+  "bugs": {
+    "url": "https://github.com/dmarmijosa/ng-crew/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dmarmijosa/ng-crew.git"
+  },
+  "license": "MIT",
+  "author": "Danny Armijos (https://danny-armijos.com)",
+  "type": "module",
+  "bin": {
+    "ng-crew": "install.mjs"
+  },
+  "files": [
+    "install.mjs",
+    "template"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:gist": "node scripts/build-gist.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0 || ^6.0.0"
+  }
+}

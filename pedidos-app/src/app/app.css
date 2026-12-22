@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  color: #111827;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  padding: 1rem;
+  border-bottom: 1px solid #d1d5db;
+  font-weight: 600;
+}
+
+main {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
