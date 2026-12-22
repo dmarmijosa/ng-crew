@@ -46,4 +46,4 @@ Which architecture rule gets broken most in your projects?
 
 https://github.com/dmarmijosa/ng-crew
 
-#Angular #ClaudeCode #MCP #SoftwareArchitecture #AI
+#Angular #ClaudeCode #Claude #MCP #AIAgents #AgentesIA #TypeScript #Frontend #WebDevelopment #DesarrolloWeb #SoftwareArchitecture #ArquitecturaDeSoftware #CodeReview #CyberSecurity #OpenSource #DevTools #IA
