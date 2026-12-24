@@ -7,20 +7,35 @@
       "mcp__angular-cli__onpush_zoneless_migration",
       "mcp__angular-cli__devserver_wait_for_build",
       "Bash(node .claude/ng-crew/check-architecture.mjs)",
-      "Bash(node .claude/ng-crew/check-architecture.mjs --json)"
+      "Bash(node .claude/ng-crew/check-architecture.mjs --json)",
+      "Bash(node .claude/ng-crew/style-inventory.mjs *)",
+      "Bash(node .claude/ng-crew/style-inventory.mjs)",
+      "Bash(node .claude/ng-crew/check-ui.mjs)",
+      "Bash(node .claude/ng-crew/check-ui.mjs --json)",
+      "Bash(node .claude/ng-crew/check-ui.mjs --route *)"
     ],
-    "ask": ["Bash(git push *)", "Bash(gh pr create *)"],
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Bash(gh pr merge *)"]
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr create *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Bash(gh pr merge *)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__angular-cli__run_target",
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__angular-cli__run_target|mcp__playwright__browser_navigate",
         "hooks": [
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/ng-guard.mjs"]
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/ng-guard.mjs"
+            ]
           }
         ]
       }

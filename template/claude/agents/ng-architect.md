@@ -30,6 +30,7 @@ Lee el blueprint y la feature de referencia. Si es la primera feature, ella ser�
 - Archivos a crear o tocar, cada uno con su capa y con el archivo existente que debe imitar.
 - Contratos: modelos, rutas, API, estado.
 - Casos de carga, vacío, error y permisos.
+- Si hay interfaz y existe `docs/design/DESIGN.md`: qué tokens y componente de referencia usar, y cómo se ve en móvil.
 - Riesgos y preguntas. Marca `BLOQUEANTE` solo lo que no se pueda resolver con el código.
 
 Reutiliza lo que exista antes de crear. No añadas dependencias ni abstracciones sin un segundo uso real; si hace falta una, márcala como decisión para la persona.
