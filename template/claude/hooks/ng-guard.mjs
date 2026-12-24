@@ -6,8 +6,26 @@ import { readFileSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 
 const PROTECTED = new Set(['main', 'master', 'develop', 'production']);
-const READ_ONLY = new Set(['ng-architect', 'ng-reviewer', 'ng-security']);
-const CHECKER = '.claude/ng-crew/check-architecture.mjs';
+// Agentes que no escriben código. Los que tienen carpeta solo pueden escribir en ella.
+const READ_ONLY = new Set([
+  'ng-architect',
+  'ng-reviewer',
+  'ng-security',
+  'ng-design-lead',
+  'ng-styles',
+  'ng-color',
+  'ng-responsive',
+  'ng-visual-tester',
+]);
+const WRITE_DIR = { 'ng-architect': 'docs/architecture', 'ng-design-lead': 'docs/design' };
+// Solo uno a la vez puede usar check-ui: comparte servidor y carpeta de capturas.
+const UI_AGENTS = new Set(['ng-visual-tester', 'ng-design-lead']);
+// Scripts del kit que pueden ejecutar, y quién puede aceptar deuda con cada uno.
+const SCRIPTS = {
+  '.claude/ng-crew/check-architecture.mjs': 'ng-architect',
+  '.claude/ng-crew/check-ui.mjs': 'ng-design-lead',
+  '.claude/ng-crew/style-inventory.mjs': null,
+};
 
 function block(reason) {
   console.error(`[ng-guard] ${reason}`);
@@ -29,13 +47,21 @@ if (/^mcp__angular-cli__run_target$/.test(tool) && /deploy/i.test(String(input.t
   block('Los despliegues los lanza una persona, no un agente.');
 }
 
+if (/^mcp__playwright__browser_navigate$/.test(tool)) {
+  let host;
+  try {
+    host = new URL(input.url).hostname;
+  } catch {}
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(host)) block('El navegador de pruebas solo abre la aplicación local.');
+}
+
 if (['Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(tool)) {
   const path = String(input.file_path ?? input.notebook_path ?? '');
   if (isEnvFile(path)) block('Los archivos .env no se modifican desde los agentes.');
-  if (agent === 'ng-architect') {
-    const inside = relative(resolve(projectDir, 'docs/architecture'), resolve(cwd, path));
+  if (WRITE_DIR[agent]) {
+    const inside = relative(resolve(projectDir, WRITE_DIR[agent]), resolve(cwd, path));
     if (inside === '..' || inside.startsWith(`..${sep}`) || isAbsolute(inside)) {
-      block('ng-architect solo puede escribir en docs/architecture/.');
+      block(`${agent} solo puede escribir en ${WRITE_DIR[agent]}/.`);
     }
   } else if (READ_ONLY.has(agent)) {
     block(`${agent} es de solo lectura.`);
@@ -160,9 +186,11 @@ function allowedReadOnly(words) {
       return ['audit', 'outdated', 'ls', 'list', 'why'].includes(sub) && !args.some((w) => /^(--)?fix/.test(w));
     case 'gh':
       return sub === 'pr' && ['view', 'diff', 'list', 'checks'].includes(rest[0]);
-    case 'node':
-      return (sub === CHECKER || sub === `./${CHECKER}`) &&
-        (agent === 'ng-architect' || !rest.includes('--update-baseline'));
+    case 'node': {
+      const script = String(sub).replace(/^\.\//, '');
+      if (script.endsWith('/check-ui.mjs') && !UI_AGENTS.has(agent)) return false;
+      return Object.hasOwn(SCRIPTS, script) && (!rest.includes('--update-baseline') || SCRIPTS[script] === agent);
+    }
     default:
       return ['ls', 'cat', 'head', 'tail', 'wc', 'grep'].includes(program);
   }

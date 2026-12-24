@@ -1,6 +1,6 @@
 {
   "name": "@dmarmijosa/ng-crew",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude Code agents for Angular: they learn your project's architecture, then design, build, test and review each feature following it. Uses the official Angular MCP server.",
   "keywords": [
     "angular",
@@ -45,6 +45,8 @@
     "prepublishOnly": "npm test"
   },
   "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0",
     "typescript": "^5.9.0 || ^6.0.0"
   }
 }

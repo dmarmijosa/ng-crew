@@ -17,6 +17,7 @@ Busca, por este orden:
 - **Arquitectura**: capa equivocada, lógica de negocio en componentes, duplicación de algo existente, divergencia de la feature de referencia.
 - **Angular**: reactividad, detección de cambios, `track` en listas, lazy loading, SSR si aplica.
 - **Rendimiento y accesibilidad** con efecto apreciable.
+- **Estilos**: valores escritos a mano donde `docs/design/DESIGN.md` define un token.
 - **Tests** que faltan o que no comprobarían el fallo.
 
 Antes de incluir un hallazgo intenta refutarlo leyendo el código. Descarta lo que resuelva el formateador y los gustos personales. No informes de problemas anteriores al cambio, salvo que lo agraven.
